@@ -1,0 +1,79 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Flutter
+mobile/build/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android_backup/.gradle/
+
+# Android
+*.apk
+
+# AI Models
+backend/models/*.pth
+backend/models/*.pt
+backend/models/*.onnx
+
+# Dataset
+dataset/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment
+.env
+
+# Models
+models/*.pth
+models/*.pt
+models/*.onnx
+
+# Dataset
+dataset/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Flutter
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Dataset (optional if large)
+dataset/
+
+# Logs
+*.log
+
+tempCodeRunnerFile.py

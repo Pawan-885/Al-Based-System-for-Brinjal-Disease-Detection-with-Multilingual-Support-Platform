@@ -1,0 +1,113 @@
+{
+  "chatbot_examples": [
+    {
+      "description": "English - Greeting",
+      "request": {
+        "message": "hello",
+        "language": "english",
+        "disease": "Aphids"
+      },
+      "expected_responses": [
+        "👋 Hello! I'm here to help you save your plant from Aphids.\n\n🤔 What would you like to know?\n- 🔧 Treatment\n- 🛡️ Prevention\n- ⚠️ Severity",
+        "🌾 Welcome! Let's deal with Aphids together.\n\n❓ You can ask me about:\n- 💊 How to treat it\n- 🚀 Prevention tips\n- 📊 How serious it is"
+      ]
+    },
+    {
+      "description": "English - Treatment Question",
+      "request": {
+        "message": "how can I treat this disease",
+        "language": "english",
+        "disease": "Powdery Mildew"
+      },
+      "expected_responses": [
+        "🔧 **Treatment Plan for Powdery Mildew:**\nApply sulfur-based fungicide or potassium bicarbonate, ensure good air circulation\n\n⏰ Apply every 5-7 days and monitor progress daily.",
+        "💊 Here's how to manage Powdery Mildew:\nApply sulfur-based fungicide or potassium bicarbonate, ensure good air circulation\n\n✅ Key tip: Consistency is crucial for recovery!",
+        "🌿 Treatment protocol:\nApply sulfur-based fungicide or potassium bicarbonate, ensure good air circulation\n\n⚡ Start immediately for best results."
+      ]
+    },
+    {
+      "description": "English - Prevention Question",
+      "request": {
+        "message": "How to prevent this?",
+        "language": "english",
+        "disease": "Leaf Wilt"
+      },
+      "expected_responses": [
+        "🛡️ Prevention measures:\nPlant in well-draining soil, avoid waterlogging, use resistant varieties\n\n🌱 Prevention is better than cure!",
+        "🚀 How to avoid Leaf Wilt:\nPlant in well-draining soil, avoid waterlogging, use resistant varieties\n\n✨ Stay proactive!",
+        "🔍 Prevention strategy:\nPlant in well-draining soil, avoid waterlogging, use resistant varieties\n\n💪 Build plant immunity!"
+      ]
+    },
+    {
+      "description": "English - Severity",
+      "request": {
+        "message": "How serious is this?",
+        "language": "english",
+        "disease": "Phytophthora Blight"
+      },
+      "expected_responses": [
+        "⚠️ **Severity Assessment:**\nPhytophthora Blight is rated as **CRITICAL** severity.\n\n🚨 URGENT ACTION REQUIRED immediately!\n\nRemove and destroy infected plants immediately, improve soil drainage, apply mefenoxam-based fungicide",
+        "🔴 Risk Level: **CRITICAL**\n\nPhytophthora Blight requires immediate intervention.\n\n📋 Remove and destroy infected plants immediately, improve soil drainage, apply mefenoxam-based fungicide"
+      ]
+    },
+    {
+      "description": "English - Symptoms/What is it",
+      "request": {
+        "message": "What is this disease?",
+        "language": "english",
+        "disease": "Cercospora Leaf Spot"
+      },
+      "expected_responses": [
+        "🔍 **What is Cercospora Leaf Spot?**\n\nFungal disease causing circular spots on leaves\n\nஇலைகளில் வட்ட புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய் (Tamil)\n\n💡 Ask about treatment or prevention for detailed guidance!",
+        "📝 **Disease Profile:**\nFungal disease causing circular spots on leaves\n\n🌐 Tamil: இலைகளில் வட்ட புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்\n\n🎯 Ready to help with treatment or prevention?"
+      ]
+    },
+    {
+      "description": "English - Random Message (Fallback)",
+      "request": {
+        "message": "tell me everything",
+        "language": "english",
+        "disease": "Fresh Eggplant"
+      },
+      "expected_responses": [
+        "📚 **Information on Fresh Eggplant**\n\nHealthy fruit, ready for harvest\n\n💊 Treatment: Continue regular care: water deeply 1-2 times per week, monitor for pests\n\n🤔 Want specific help with treatment, prevention, or severity?",
+        "ℹ️ Fresh Eggplant Overview:\nHealthy fruit, ready for harvest\n\n🔧 Continue regular care: water deeply 1-2 times per week, monitor for pests\n\n💬 Ask me anything specific!"
+      ]
+    },
+    {
+      "description": "Tamil - Greeting",
+      "request": {
+        "message": "வணக்கம்",
+        "language": "tamil",
+        "disease": "Aphids"
+      },
+      "expected_responses": [
+        "Tamil responses currently use fallback system"
+      ]
+    },
+    {
+      "description": "Tamil - Treatment",
+      "request": {
+        "message": "சிகிச்சை",
+        "language": "tamil",
+        "disease": "Aphids"
+      },
+      "expected_responses": [
+        "🔧 Aphids - சிகிச்சை பதம்:\nவேப்ப எண்ணெய் அல்லது பூச்சிக்கொல்லி சோப்பு பயன்படுத்தவும். தொற்று கட்டுப்படுத்தப்படும் வரை 5-7 நாட்களுக்கு ஒருமுறை தெளிக்கவும்."
+      ]
+    }
+  ],
+  "IMPORTANT_NOTES": {
+    "note_1": "Each time you ask the same question, you may get a DIFFERENT response (if using LLM APIs)",
+    "note_2": "Responses will include varied emojis and formatting",
+    "note_3": "The system recognizes keywords: hello, hi, treat, cure, prevent, avoid, serious, bad, what, symptom, etc.",
+    "note_4": "Tamil support varies by API - Gemini has best Tamil support",
+    "note_5": "If all APIs fail, the fallback rule-based system provides consistent responses",
+    "note_6": "API response time is usually 1-3 seconds"
+  },
+  "CURL_EXAMPLES": {
+    "example_1_greeting": "curl -X POST http://localhost:8000/chat -H 'Content-Type: application/json' -d '{\"message\": \"hello\", \"language\": \"english\", \"disease\": \"Powdery Mildew\"}'",
+    "example_2_treatment": "curl -X POST http://localhost:8000/chat -H 'Content-Type: application/json' -d '{\"message\": \"how to treat\", \"language\": \"english\", \"disease\": \"Leaf Wilt\"}'",
+    "example_3_tamil": "curl -X POST http://localhost:8000/chat -H 'Content-Type: application/json' -d '{\"message\": \"சிகிच்சை\", \"language\": \"tamil\", \"disease\": \"Aphids\"}'"
+  }
+}

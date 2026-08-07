@@ -1,0 +1,47 @@
+name: brinjal_disease_app
+description: AI-powered brinjal disease detection app
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=2.12.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI
+  cupertino_icons: ^1.0.2
+  
+  # Image handling
+  image_picker: ^1.0.4
+  
+  # HTTP requests
+  http: ^1.1.0
+  
+  # State management (optional)
+  provider: ^6.0.5
+  
+  # Local storage (optional for caching)
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+  # flutter_launcher_name: ^0.0.1
+
+flutter:
+  uses-material-design: true
+  
+  # Add app icon
+  # assets:
+  #   - assets/images/
+
+# App icon configuration
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
