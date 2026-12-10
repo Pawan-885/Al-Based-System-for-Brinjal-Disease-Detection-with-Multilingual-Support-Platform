@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
@@ -5,8 +6,6 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:http/http.dart' as http;
 
 void main() {
   runApp(BrinjalDiseaseApp());
@@ -38,11 +37,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Map<String, dynamic>? _prediction;
   String _language = 'english';
   final ImagePicker _picker = ImagePicker();
-  
-  // Replace with your backend URL
-  final String API_URL = 'http://10.47.218.199:8000';
-  // For local testing: 'http://10.0.2.2:8000' (Android Emulator)
-  // For device: 'http://YOUR_COMPUTER_IP:8000'
+
+  // Backend URL is supplied at runtime/build time.
+  // No IP address is hardcoded in this source file.
+  // Example:
+  // flutter run --dart-define=API_BASE_URL=<your-backend-address>
+  final String API_URL =
+      const String.fromEnvironment('API_BASE_URL');
 
   Future<void> _pickImage(ImageSource source) async {
     try {
@@ -67,6 +68,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _analyzeImage() async {
     if (_image == null) return;
 
+    if (API_URL.trim().isEmpty) {
+      _showError(
+        'Backend URL is not configured. Run with --dart-define=API_BASE_URL=<your-backend-address>.',
+      );
+      return;
+    }
+
     setState(() => _loading = true);
 
     try {
@@ -84,12 +92,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
+
         setState(() {
           _prediction = data['prediction'];
           _loading = false;
         });
-        
-        // Navigate to results screen
+
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -112,7 +120,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.red),
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
     );
   }
 
@@ -126,33 +137,40 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.language, color: Colors.green.shade800, size: 20),
+          Icon(
+            Icons.language,
+            color: Colors.green.shade800,
+            size: 20,
+          ),
           SizedBox(width: 8),
           GestureDetector(
             onTap: () => setState(() => _language = 'english'),
             child: Text(
               'English',
               style: TextStyle(
-                color: _language == 'english' 
-                    ? Colors.green.shade900 
+                color: _language == 'english'
+                    ? Colors.green.shade900
                     : Colors.green.shade600,
-                fontWeight: _language == 'english' 
-                    ? FontWeight.bold 
+                fontWeight: _language == 'english'
+                    ? FontWeight.bold
                     : FontWeight.normal,
               ),
             ),
           ),
-          Text(' | ', style: TextStyle(color: Colors.green.shade600)),
+          Text(
+            ' | ',
+            style: TextStyle(color: Colors.green.shade600),
+          ),
           GestureDetector(
             onTap: () => setState(() => _language = 'tamil'),
             child: Text(
               'தமிழ்',
               style: TextStyle(
-                color: _language == 'tamil' 
-                    ? Colors.green.shade900 
+                color: _language == 'tamil'
+                    ? Colors.green.shade900
                     : Colors.green.shade600,
-                fontWeight: _language == 'tamil' 
-                    ? FontWeight.bold 
+                fontWeight: _language == 'tamil'
+                    ? FontWeight.bold
                     : FontWeight.normal,
               ),
             ),
@@ -170,7 +188,10 @@ class _HomeScreenState extends State<HomeScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Colors.green.shade50, Colors.green.shade100],
+            colors: [
+              Colors.green.shade50,
+              Colors.green.shade100,
+            ],
           ),
         ),
         child: SafeArea(
@@ -182,10 +203,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
                       children: [
                         Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
                           children: [
                             Text(
                               '🍆 Brinjal Disease',
@@ -196,8 +219,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             Text(
-                              _language == 'english' 
-                                  ? 'AI-Powered Detection' 
+                              _language == 'english'
+                                  ? 'AI-Powered Detection'
                                   : 'AI அடிப்படையிலான கண்டறிதல்',
                               style: TextStyle(
                                 fontSize: 14,
@@ -268,13 +291,17 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               _buildActionButton(
                 icon: Icons.photo_library,
-                label: _language == 'english' ? 'Gallery' : 'கேலரி',
+                label: _language == 'english'
+                    ? 'Gallery'
+                    : 'கேலரி',
                 onTap: () => _pickImage(ImageSource.gallery),
               ),
               SizedBox(width: 20),
               _buildActionButton(
                 icon: Icons.camera_alt,
-                label: _language == 'english' ? 'Camera' : 'கேமரா',
+                label: _language == 'english'
+                    ? 'Camera'
+                    : 'கேமரா',
                 onTap: () => _pickImage(ImageSource.camera),
               ),
             ],
@@ -307,7 +334,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Column(
           children: [
-            Icon(icon, size: 50, color: Colors.green.shade600),
+            Icon(
+              icon,
+              size: 50,
+              color: Colors.green.shade600,
+            ),
             SizedBox(height: 10),
             Text(
               label,
@@ -366,12 +397,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   child: _loading
-                      ? CircularProgressIndicator(color: Colors.white)
+                      ? CircularProgressIndicator(
+                          color: Colors.white,
+                        )
                       : Text(
                           _language == 'english'
                               ? 'Analyze Plant'
                               : 'செடியை பகுப்பாய்வு செய்யவும்',
-                          style: TextStyle(fontSize: 18, color: Colors.white),
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                          ),
                         ),
                 ),
               ),
@@ -382,8 +418,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   _prediction = null;
                 }),
                 child: Text(
-                  _language == 'english' ? 'Choose Another Image' : 'வேறு படம் தேர்வு செய்யவும்',
-                  style: TextStyle(color: Colors.green.shade700),
+                  _language == 'english'
+                      ? 'Choose Another Image'
+                      : 'வேறு படம் தேர்வு செய்யவும்',
+                  style: TextStyle(
+                    color: Colors.green.shade700,
+                  ),
                 ),
               ),
             ],
@@ -414,7 +454,8 @@ class ResultsScreen extends StatefulWidget {
 
 class _ResultsScreenState extends State<ResultsScreen> {
   List<Map<String, dynamic>> _messages = [];
-  TextEditingController _messageController = TextEditingController();
+  TextEditingController _messageController =
+      TextEditingController();
   ScrollController _scrollController = ScrollController();
   bool _chatLoading = false;
 
@@ -428,7 +469,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     String disease = widget.prediction['disease'];
     double confidence = widget.prediction['confidence'];
     var info = widget.prediction['info'];
-    
+
     String initialMsg = widget.language == 'english'
         ? "I've analyzed your plant. The diagnosis is $disease with ${confidence}% confidence. ${info['description']}. How can I help you?"
         : "உங்கள் செடியை பகுப்பாய்வு செய்துள்ளேன். நோய்: $disease, ${confidence}% நம்பிக்கை. ${info['tamil']}. எப்படி உதவ முடியும்?";
@@ -444,6 +485,17 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   Future<void> _sendMessage() async {
     if (_messageController.text.trim().isEmpty) return;
+
+    if (widget.apiUrl.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Backend URL is not configured. Run with --dart-define=API_BASE_URL=<your-backend-address>.',
+          ),
+        ),
+      );
+      return;
+    }
 
     String userMessage = _messageController.text;
     _messageController.clear();
@@ -462,7 +514,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
     try {
       var response = await http.post(
         Uri.parse('${widget.apiUrl}/chat'),
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: json.encode({
           'message': userMessage,
           'language': widget.language,
@@ -472,6 +526,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
+
         setState(() {
           _messages.add({
             'type': 'ai',
@@ -480,10 +535,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
           });
           _chatLoading = false;
         });
+
         _scrollToBottom();
       }
     } catch (e) {
       setState(() => _chatLoading = false);
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: $e')),
       );
@@ -527,14 +584,19 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.language == 'english' ? 'Results' : 'முடிவுகள்'),
+        title: Text(
+          widget.language == 'english'
+              ? 'Results'
+              : 'முடிவுகள்',
+        ),
         backgroundColor: Colors.green.shade600,
       ),
       body: Column(
         children: [
           // Results Summary
           Container(
-            color: _getSeverityColor(info['severity']).withOpacity(0.1),
+            color: _getSeverityColor(info['severity'])
+                .withOpacity(0.1),
             padding: EdgeInsets.all(16),
             child: Column(
               children: [
@@ -552,14 +614,17 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     SizedBox(width: 16),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
                         children: [
                           Text(
                             disease,
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: _getSeverityColor(info['severity']),
+                              color: _getSeverityColor(
+                                info['severity'],
+                              ),
                             ),
                           ),
                           SizedBox(height: 4),
@@ -588,11 +653,16 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   decoration: BoxDecoration(
                     color: Colors.blue.shade50,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.blue.shade200),
+                    border: Border.all(
+                      color: Colors.blue.shade200,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.tips_and_updates, color: Colors.blue.shade700),
+                      Icon(
+                        Icons.tips_and_updates,
+                        color: Colors.blue.shade700,
+                      ),
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -614,7 +684,10 @@ class _ResultsScreenState extends State<ResultsScreen> {
             padding: EdgeInsets.all(12),
             child: Row(
               children: [
-                Icon(Icons.chat_bubble_outline, color: Colors.green.shade700),
+                Icon(
+                  Icons.chat_bubble_outline,
+                  color: Colors.green.shade700,
+                ),
                 SizedBox(width: 8),
                 Text(
                   widget.language == 'english'
@@ -641,19 +714,31 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 bool isUser = message['type'] == 'user';
 
                 return Align(
-                  alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: isUser
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
                   child: Container(
                     margin: EdgeInsets.only(bottom: 12),
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    constraints: BoxConstraints(
+                      maxWidth:
+                          MediaQuery.of(context).size.width * 0.75,
+                    ),
                     decoration: BoxDecoration(
-                      color: isUser ? Colors.green.shade600 : Colors.grey.shade200,
+                      color: isUser
+                          ? Colors.green.shade600
+                          : Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       message['text'],
                       style: TextStyle(
-                        color: isUser ? Colors.white : Colors.black87,
+                        color: isUser
+                            ? Colors.white
+                            : Colors.black87,
                         fontSize: 14,
                       ),
                     ),
@@ -666,7 +751,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
           if (_chatLoading)
             Padding(
               padding: EdgeInsets.all(8),
-              child: CircularProgressIndicator(color: Colors.green),
+              child: CircularProgressIndicator(
+                color: Colors.green,
+              ),
             ),
 
           // Input
@@ -693,9 +780,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           : 'சிகிச்சை, தடுப்பு பற்றி கேளுங்கள்...',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(25),
-                        borderSide: BorderSide(color: Colors.grey.shade300),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade300,
+                        ),
                       ),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
                     ),
                     onSubmitted: (_) => _sendMessage(),
                   ),
@@ -704,7 +796,10 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 CircleAvatar(
                   backgroundColor: Colors.green.shade600,
                   child: IconButton(
-                    icon: Icon(Icons.send, color: Colors.white),
+                    icon: Icon(
+                      Icons.send,
+                      color: Colors.white,
+                    ),
                     onPressed: _sendMessage,
                   ),
                 ),
